@@ -49,8 +49,8 @@ document.addEventListener('mouseup', (e) => {
     toolbar = document.createElement('div');
     toolbar.id = 'ai-rewriter-toolbar';
     toolbar.innerHTML = `
-      <button class="ai-rewriter-btn ai-btn-punchy" data-mode="punchy">✊ Make it Punchy</button>
-      <button class="ai-rewriter-btn ai-btn-seo" data-mode="seo">📈 SEO Title</button>
+      <button class="ai-rewriter-btn ai-btn-punchy" data-mode="punchy">[A] PUNCHY</button>
+      <button class="ai-rewriter-btn ai-btn-seo" data-mode="seo">[B] SEO MODE</button>
     `;
 
     document.body.appendChild(toolbar);
@@ -85,8 +85,8 @@ async function showResult(mode, rect) {
   resultBox = document.createElement('div');
   resultBox.id = 'ai-rewriter-result';
   resultBox.innerHTML = `
-    <div class="ai-result-label">${mode === 'punchy' ? '✊ Make it Punchy' : '📈 SEO Title'}</div>
-    <div class="ai-result-text ai-loading"><span class="ai-spinner"></span> Asking Claude...</div>
+    <div class="ai-result-label">${mode === 'punchy' ? '>> PUNCHY REWRITE' : '>> SEO TITLES'}</div>
+    <div class="ai-result-text ai-loading"><span class="ai-spinner"></span> PROCESSING...</div>
   `;
   document.body.appendChild(resultBox);
   positionNear(resultBox, rect);
@@ -98,7 +98,7 @@ async function showResult(mode, rect) {
 
   if (!anthropicKey) {
     isLoading = false;
-    if (resultBox) resultBox.querySelector('.ai-result-text').textContent = '⚠️ No API key found. Click the extension icon to add one.';
+    if (resultBox) resultBox.querySelector('.ai-result-text').textContent = '!! NO API KEY FOUND\nCLICK EXTENSION ICON TO ADD ONE.';
     return;
   }
 
@@ -126,7 +126,7 @@ async function showResult(mode, rect) {
       throw new Error(data?.error?.message || `API error ${response.status}`);
     }
 
-    const result = data?.content?.[0]?.text?.trim() || '❌ No response received.';
+    const result = data?.content?.[0]?.text?.trim() || '!! NO RESPONSE RECEIVED.';
 
     isLoading = false;
     if (!resultBox) return;
@@ -138,14 +138,14 @@ async function showResult(mode, rect) {
     const actions = document.createElement('div');
     actions.className = 'ai-result-actions';
     actions.innerHTML = `
-      <button class="ai-copy-btn">📋 Copy</button>
-      <button class="ai-close-btn">✕</button>
+      <button class="ai-copy-btn">[ COPY ]</button>
+      <button class="ai-close-btn">[ X ]</button>
     `;
     resultBox.appendChild(actions);
 
     actions.querySelector('.ai-copy-btn').addEventListener('click', () => {
       navigator.clipboard.writeText(result);
-      actions.querySelector('.ai-copy-btn').textContent = '✅ Copied!';
+      actions.querySelector('.ai-copy-btn').textContent = '[ COPIED! ]';
     });
 
     actions.querySelector('.ai-close-btn').addEventListener('click', () => {
@@ -158,7 +158,7 @@ async function showResult(mode, rect) {
       const textEl = resultBox.querySelector('.ai-result-text');
       if (textEl) {
         textEl.classList.remove('ai-loading');
-        textEl.textContent = `❌ Error: ${err.message}`;
+        textEl.textContent = `!! ERROR: ${err.message}`;
       }
     }
   }

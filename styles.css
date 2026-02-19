@@ -1,13 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 :root {
-  --solar-ember: #F15722;
-  --iron: #2B2E33;
-  --midnight-tide: #1C3A5E;
-  --sandstone: #E8E2DA;
-  --silver-haze: #B4B6BA;
-  --bone-white: #F9F9F8;
+  --pixel-green: #00FF41;
+  --pixel-yellow: #FFD700;
+  --pixel-cyan: #00FFFF;
+  --pixel-red: #FF3333;
+  --pixel-bg: #000000;
+  --pixel-dark-bg: #001100;
+  --pixel-dim: #003300;
+  --pixel-mid: #00AA2A;
+  --pixel-dark-yellow: #AA8800;
+  --pixel-dark-cyan: #008888;
 }
+
+/* ─── Toolbar ─────────────────────────────────────────────────────────────── */
 
 #ai-rewriter-toolbar {
   position: absolute;
@@ -15,78 +21,98 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: var(--iron);
-  border: 1px solid #3d4147;
-  border-left: 3px solid var(--solar-ember);
-  border-radius: 8px;
-  padding: 6px 8px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
-  font-family: 'Poppins', sans-serif;
-  animation: pop-in 0.15s ease;
+  background: var(--pixel-bg);
+  border: 3px solid var(--pixel-green);
+  border-radius: 0;
+  padding: 8px 10px;
+  box-shadow:
+    4px 4px 0 var(--pixel-dim),
+    0 0 16px rgba(0, 255, 65, 0.25);
+  font-family: 'Press Start 2P', monospace;
+  animation: pixel-pop 0.08s steps(2) both;
 }
 
-@keyframes pop-in {
-  from { opacity: 0; transform: translateY(4px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes pixel-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
 }
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
 
 .ai-rewriter-btn {
-  padding: 5px 11px;
-  border-radius: 5px;
-  border: none;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  padding: 7px 10px;
+  border-radius: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 0.15s;
+  transition: none;
 }
 
-.ai-rewriter-btn:hover { opacity: 0.85; }
+.ai-rewriter-btn:hover {
+  filter: brightness(1.25);
+}
+
+.ai-rewriter-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none !important;
+}
 
 .ai-btn-punchy {
-  background: var(--solar-ember);
-  color: #fff;
+  background: var(--pixel-yellow);
+  color: #000;
+  border: 2px solid var(--pixel-dark-yellow);
+  box-shadow: 3px 3px 0 var(--pixel-dark-yellow);
 }
 
 .ai-btn-seo {
-  background: var(--midnight-tide);
-  color: var(--bone-white);
-  border: 1px solid #2d5280;
+  background: var(--pixel-cyan);
+  color: #000;
+  border: 2px solid var(--pixel-dark-cyan);
+  box-shadow: 3px 3px 0 var(--pixel-dark-cyan);
 }
+
+/* ─── Result box ──────────────────────────────────────────────────────────── */
 
 #ai-rewriter-result {
   position: absolute;
   z-index: 999999;
-  background: var(--iron);
-  border: 1px solid #3d4147;
-  border-top: 3px solid var(--solar-ember);
-  border-radius: 8px;
+  background: var(--pixel-bg);
+  border: 3px solid var(--pixel-green);
+  border-radius: 0;
   padding: 14px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-  font-family: 'Poppins', sans-serif;
+  box-shadow:
+    4px 4px 0 var(--pixel-dim),
+    0 0 16px rgba(0, 255, 65, 0.25);
+  font-family: 'Press Start 2P', monospace;
   max-width: 380px;
   min-width: 280px;
-  animation: pop-in 0.15s ease;
+  animation: pixel-pop 0.08s steps(2) both;
 }
 
 .ai-result-label {
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--solar-ember);
-  margin-bottom: 10px;
+  letter-spacing: 0.06em;
+  color: var(--pixel-green);
+  margin-bottom: 12px;
+  text-shadow: 0 0 8px var(--pixel-green);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--pixel-dim);
 }
 
 .ai-result-text {
-  font-size: 12px;
-  color: var(--sandstone);
-  line-height: 1.6;
-  margin-bottom: 12px;
+  font-size: 8px;
+  color: #99FF99;
+  line-height: 2.2;
+  margin-bottom: 14px;
   white-space: pre-wrap;
+  border-left: 3px solid var(--pixel-mid);
+  padding-left: 10px;
 }
 
 .ai-result-actions {
@@ -96,53 +122,65 @@
 
 .ai-copy-btn {
   flex: 1;
-  padding: 6px;
-  border-radius: 5px;
-  border: none;
-  background: var(--solar-ember);
-  color: #fff;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  padding: 8px;
+  border-radius: 0;
+  border: 2px solid var(--pixel-dark-yellow);
+  background: var(--pixel-yellow);
+  color: #000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: opacity 0.15s;
+  box-shadow: 3px 3px 0 var(--pixel-dark-yellow);
+  transition: none;
 }
 
-.ai-copy-btn:hover { opacity: 0.85; }
+.ai-copy-btn:hover { filter: brightness(1.15); }
+.ai-copy-btn:active { transform: translate(3px, 3px); box-shadow: none; }
 
 .ai-close-btn {
-  padding: 6px 10px;
-  border-radius: 5px;
-  border: 1px solid #3d4147;
+  padding: 8px 12px;
+  border-radius: 0;
+  border: 2px solid var(--pixel-dim);
   background: transparent;
-  color: var(--silver-haze);
-  font-size: 12px;
+  color: var(--pixel-mid);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
   cursor: pointer;
-  transition: color 0.15s;
+  transition: none;
 }
 
-.ai-close-btn:hover { color: var(--bone-white); }
+.ai-close-btn:hover {
+  border-color: var(--pixel-red);
+  color: var(--pixel-red);
+}
+
+/* ─── Loading state ───────────────────────────────────────────────────────── */
 
 .ai-loading {
-  font-size: 12px;
-  color: var(--silver-haze);
+  font-size: 8px;
+  color: var(--pixel-green);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
+  text-shadow: 0 0 6px var(--pixel-green);
 }
 
+/* Block cursor blink instead of circular spinner */
 .ai-spinner {
-  width: 12px;
-  height: 12px;
-  border: 2px solid #3d4147;
-  border-top-color: var(--solar-ember);
-  border-radius: 50%;
-  animation: spin 0.6s linear infinite;
+  width: 10px;
+  height: 14px;
+  background: var(--pixel-green);
+  border-radius: 0;
+  border: none;
+  animation: block-blink 0.5s steps(1) infinite;
   display: inline-block;
   flex-shrink: 0;
+  box-shadow: 0 0 6px var(--pixel-green);
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+@keyframes block-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }
