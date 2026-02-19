@@ -2,195 +2,265 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
-      --solar-ember: #F15722;
-      --iron: #2B2E33;
-      --midnight-tide: #1C3A5E;
-      --sandstone: #E8E2DA;
-      --silver-haze: #B4B6BA;
-      --bone-white: #F9F9F8;
+      --green: #00FF41;
+      --yellow: #FFD700;
+      --cyan: #00FFFF;
+      --red: #FF3333;
+      --bg: #000000;
+      --dim-green: #003300;
+      --mid-green: #00AA2A;
+      --dark-yellow: #AA8800;
+      --dark-cyan: #008888;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Press Start 2P', monospace;
       width: 300px;
-      padding: 0;
-      background: var(--iron);
-      color: var(--bone-white);
+      background: var(--bg);
+      color: var(--green);
+    }
+
+    /* CRT scanline overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.12) 2px,
+        rgba(0, 0, 0, 0.12) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { text-shadow: 0 0 6px var(--green), 0 0 12px rgba(0,255,65,0.4); }
+      50% { text-shadow: 0 0 2px var(--green); }
+    }
+
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .header {
-      background: var(--midnight-tide);
-      padding: 14px 16px 12px;
-      border-bottom: 2px solid var(--solar-ember);
+      background: var(--bg);
+      padding: 12px 12px 10px;
+      border-bottom: 3px solid var(--green);
+      text-align: center;
+      box-shadow: 0 3px 0 var(--dim-green);
+      animation: slide-in 0.2s ease both;
     }
 
-    .logo-area {
+    .pixel-row {
+      font-size: 7px;
+      color: var(--dim-green);
+      letter-spacing: 0;
+      line-height: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-bottom: 8px;
+    }
+
+    .title-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 2px;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
-    .logo-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--solar-ember);
-      border-radius: 50%;
-      flex-shrink: 0;
+    .cursor {
+      color: var(--yellow);
+      animation: blink 0.9s step-end infinite;
+      font-size: 14px;
     }
 
     h2 {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--bone-white);
-      letter-spacing: 0.03em;
-      line-height: 1;
+      font-size: 14px;
+      color: var(--green);
+      letter-spacing: 0.04em;
+      animation: glow-pulse 2.5s ease-in-out infinite;
     }
 
     .tagline {
-      font-family: 'Poppins', sans-serif;
-      font-size: 9px;
-      font-weight: 500;
-      color: var(--silver-haze);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-left: 18px;
+      font-size: 6px;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+      animation: blink 1.4s step-end infinite;
+    }
+
+    .pixel-row-bottom {
+      font-size: 7px;
+      color: var(--dim-green);
+      letter-spacing: 0;
+      line-height: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 8px;
+      margin-bottom: 0;
     }
 
     .body {
-      padding: 16px;
+      padding: 14px 12px;
+      background: var(--bg);
     }
 
     p {
-      font-size: 11px;
-      color: var(--silver-haze);
+      font-size: 6px;
+      color: var(--mid-green);
       margin-bottom: 14px;
-      line-height: 1.6;
+      line-height: 2.4;
     }
 
     label {
-      font-family: 'Poppins', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--sandstone);
+      font-size: 7px;
+      color: var(--cyan);
       display: block;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      margin-bottom: 8px;
     }
 
     input {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 6px;
-      border: 1px solid #3d4147;
-      background: #22262b;
-      color: var(--bone-white);
-      font-family: 'Poppins', sans-serif;
-      font-size: 12px;
+      padding: 8px 10px;
+      border: 2px solid var(--green);
+      background: #001100;
+      color: var(--green);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7px;
       margin-bottom: 10px;
       outline: none;
-      transition: border-color 0.2s;
+      border-radius: 0;
+      caret-color: var(--green);
+      box-shadow: inset 0 0 8px rgba(0,255,65,0.1);
     }
 
-    input:focus { border-color: var(--solar-ember); }
-    input::placeholder { color: #555; }
+    input:focus {
+      border-color: var(--yellow);
+      box-shadow: inset 0 0 8px rgba(0,255,65,0.1), 0 0 8px rgba(255,215,0,0.35);
+    }
+
+    input::placeholder { color: var(--dim-green); }
 
     button#save {
       width: 100%;
-      padding: 9px;
-      border-radius: 6px;
-      border: none;
-      background: var(--solar-ember);
-      color: #fff;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
+      padding: 10px;
+      border: 2px solid var(--yellow);
+      background: #1a1000;
+      color: var(--yellow);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
       letter-spacing: 0.05em;
       cursor: pointer;
-      transition: opacity 0.15s;
+      border-radius: 0;
+      box-shadow: 3px 3px 0 var(--dark-yellow);
+      transition: none;
     }
 
-    button#save:hover { opacity: 0.88; }
+    button#save:hover {
+      background: var(--yellow);
+      color: #000;
+      box-shadow: 3px 3px 0 var(--dark-yellow), 0 0 12px rgba(255,215,0,0.5);
+    }
+
+    button#save:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
 
     .status {
-      font-size: 11px;
+      font-size: 7px;
       text-align: center;
       margin-top: 10px;
-      color: #4ade80;
+      color: var(--green);
       min-height: 16px;
-      font-family: 'Poppins', sans-serif;
+      line-height: 2;
     }
 
     .divider {
       border: none;
-      border-top: 1px solid #3d4147;
+      border-top: 2px solid var(--dim-green);
       margin: 14px 0;
     }
 
     .tip {
-      font-size: 11px;
-      color: var(--silver-haze);
-      line-height: 1.7;
+      font-size: 6px;
+      color: var(--mid-green);
+      line-height: 2.4;
     }
 
     .tip strong {
-      color: var(--sandstone);
-      font-weight: 600;
+      color: var(--cyan);
+      font-size: 7px;
     }
 
     .step {
       display: flex;
       align-items: baseline;
-      gap: 7px;
-      margin-bottom: 3px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
     .step-num {
-      background: var(--solar-ember);
-      color: #fff;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 3px;
-      padding: 0 4px;
+      color: var(--yellow);
       flex-shrink: 0;
+      font-size: 6px;
+    }
+
+    .credits {
+      font-size: 5px;
+      color: var(--dim-green);
+      text-align: center;
+      padding: 8px 0 10px;
+      letter-spacing: 0.05em;
+      border-top: 1px solid var(--dim-green);
     }
   </style>
 </head>
 <body>
   <div class="header">
-    <div class="logo-area">
-      <div class="logo-dot"></div>
+    <div class="pixel-row">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+    <div class="title-row">
+      <span class="cursor">▶</span>
       <h2>AI REWRITER</h2>
     </div>
-    <div class="tagline">by Orange Labs</div>
+    <div class="tagline">★ INSERT API KEY TO CONTINUE ★</div>
+    <div class="pixel-row-bottom">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
   </div>
 
   <div class="body">
-    <p>Highlight any text on a webpage, then use Claude to instantly rewrite it.</p>
+    <p>HIGHLIGHT TEXT ON ANY PAGE<br>AND LET CLAUDE REWRITE IT.</p>
 
-    <label>Anthropic API Key</label>
-    <input type="password" id="apiKey" placeholder="sk-ant-..." />
-    <button id="save">SAVE KEY</button>
+    <label>&gt; ANTHROPIC API KEY_</label>
+    <input type="password" id="apiKey" placeholder="SK-ANT-..." />
+    <button id="save">▶ SAVE KEY</button>
     <div class="status" id="status"></div>
 
     <hr class="divider">
 
     <div class="tip">
-      <strong>How to use:</strong><br><br>
-      <div class="step"><span class="step-num">1</span> Paste your API key above &amp; save</div>
-      <div class="step"><span class="step-num">2</span> Go to any webpage</div>
-      <div class="step"><span class="step-num">3</span> Highlight some image</div>
-      <div class="step"><span class="step-num">4</span> Click ✊ Punchy or 📈 SEO Title</div>
+      <strong>★ HOW TO PLAY:</strong><br><br>
+      <div class="step"><span class="step-num">[1]</span> PASTE API KEY &amp; PRESS SAVE</div>
+      <div class="step"><span class="step-num">[2]</span> NAVIGATE TO ANY WEBPAGE</div>
+      <div class="step"><span class="step-num">[3]</span> HIGHLIGHT SOME TEXT</div>
+      <div class="step"><span class="step-num">[4]</span> SELECT YOUR POWER-UP</div>
     </div>
   </div>
+
+  <div class="credits">© ORANGE LABS — POWERED BY CLAUDE AI</div>
 
   <script src="popup.js"></script>
 </body>

@@ -4,19 +4,20 @@ const status = document.getElementById('status');
 chrome.storage.local.get('anthropicKey', (data) => {
   if (data.anthropicKey) {
     keyInput.value = data.anthropicKey;
-    status.textContent = '✅ Key saved';
+    status.style.color = '#00FF41';
+    status.textContent = '>> KEY LOADED';
   }
 });
 
 document.getElementById('save').addEventListener('click', () => {
   const key = keyInput.value.trim();
   if (!key.startsWith('sk-ant-')) {
-    status.style.color = '#ef4444';
-    status.textContent = '⚠️ Should start with sk-ant-';
+    status.style.color = '#FF3333';
+    status.textContent = '!! INVALID KEY FORMAT';
     return;
   }
   chrome.storage.local.set({ anthropicKey: key }, () => {
-    status.style.color = '#4ade80';
-    status.textContent = '✅ Saved! Go highlight some text.';
+    status.style.color = '#00FF41';
+    status.textContent = '>> KEY SAVED! GO HIGHLIGHT TEXT.';
   });
 });
