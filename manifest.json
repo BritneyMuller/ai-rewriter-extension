@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "AI Rewriter 🪄",
+  "version": "1.0",
+  "description": "Highlight any text and rewrite it instantly with Claude AI",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://api.anthropic.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Rewriter"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --solar-ember: #F15722;
+      --iron: #2B2E33;
+      --midnight-tide: #1C3A5E;
+      --sandstone: #E8E2DA;
+      --silver-haze: #B4B6BA;
+      --bone-white: #F9F9F8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      width: 300px;
+      padding: 0;
+      background: var(--iron);
+      color: var(--bone-white);
+    }
+
+    .header {
+      background: var(--midnight-tide);
+      padding: 14px 16px 12px;
+      border-bottom: 2px solid var(--solar-ember);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--solar-ember);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--bone-white);
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    .tagline {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--silver-haze);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-left: 18px;
+    }
+
+    .body {
+      padding: 16px;
+    }
+
+    p {
+      font-size: 11px;
+      color: var(--silver-haze);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sandstone);
+      display: block;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 6px;
+      border: 1px solid #3d4147;
+      background: #22262b;
+      color: var(--bone-white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      margin-bottom: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: var(--solar-ember); }
+    input::placeholder { color: #555; }
+
+    button#save {
+      width: 100%;
+      padding: 9px;
+      border-radius: 6px;
+      border: none;
+      background: var(--solar-ember);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    button#save:hover { opacity: 0.88; }
+
+    .status {
+      font-size: 11px;
+      text-align: center;
+      margin-top: 10px;
+      color: #4ade80;
+      min-height: 16px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #3d4147;
+      margin: 14px 0;
+    }
+
+    .tip {
+      font-size: 11px;
+      color: var(--silver-haze);
+      line-height: 1.7;
+    }
+
+    .tip strong {
+      color: var(--sandstone);
+      font-weight: 600;
+    }
+
+    .step {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+
+    .step-num {
+      background: var(--solar-ember);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 3px;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-dot"></div>
+      <h2>AI REWRITER</h2>
+    </div>
+    <div class="tagline">by Orange Labs</div>
+  </div>
+
+  <div class="body">
+    <p>Highlight any text on a webpage, then use Claude to instantly rewrite it.</p>
+
+    <label>Anthropic API Key</label>
+    <input type="password" id="apiKey" placeholder="sk-ant-..." />
+    <button id="save">SAVE KEY</button>
+    <div class="status" id="status"></div>
+
+    <hr class="divider">
+
+    <div class="tip">
+      <strong>How to use:</strong><br><br>
+      <div class="step"><span class="step-num">1</span> Paste your API key above &amp; save</div>
+      <div class="step"><span class="step-num">2</span> Go to any webpage</div>
+      <div class="step"><span class="step-num">3</span> Highlight some text</div>
+      <div class="step"><span class="step-num">4</span> Click ✊ Punchy or 📈 SEO Title</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
